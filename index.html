@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17152f">
+  <title>PixelCode | La Aventura de la Lógica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-world="0">
+<header class="encabezado">
+  <div class="marca">PIXEL<span>CODE</span></div>
+  <div class="submarca">LA AVENTURA DE LA LÓGICA</div>
+</header>
+<main>
+  <section id="inicio" class="pantalla activa">
+    <div class="decoracion-inicio">✦ ★ ✧ ★ ✦</div>
+    <div class="etiqueta">VIDEOJUEGO EDUCATIVO</div>
+    <div class="robot-grande">🤖</div>
+    <h1>¡BIENVENIDO A <span>PIXELCODE!</span></h1>
+    <p>Explora mundos, resuelve desafíos y descubre los secretos de la programación.</p>
+    <button class="boton principal grande" onclick="mostrarPantalla('registro')">▶ COMENZAR AVENTURA</button>
+    <p class="pie-inicio">COLEGIO DOLORES SUCRE</p>
+  </section>
+
+  <section id="registro" class="pantalla">
+    <div class="etiqueta">NUEVO AVENTURERO</div><h2>CREA TU JUGADOR</h2>
+    <label for="nombre">Escribe tu nombre:</label>
+    <input id="nombre" type="text" maxlength="18" placeholder="Nombre del jugador" autocomplete="off">
+    <h3>SELECCIONA TU PERSONAJE</h3>
+    <div class="personajes">
+      <button class="personaje seleccionado" onclick="seleccionarPersonaje('🤖',this)" aria-label="Robot">🤖</button>
+      <button class="personaje" onclick="seleccionarPersonaje('👾',this)" aria-label="Alienígena">👾</button>
+      <button class="personaje" onclick="seleccionarPersonaje('🦊',this)" aria-label="Zorrito">🦊</button>
+    </div>
+    <button class="boton principal" onclick="crearJugador()">CONTINUAR ➜</button>
+  </section>
+
+  <section id="menu" class="pantalla">
+    <div class="etiqueta">TU CENTRO DE AVENTURAS</div>
+    <div class="jugador-info"><div id="avatarMenu">🤖</div><div><h2 id="saludo">¡Hola, jugador!</h2><p>¡Tu aventura comienza ahora!</p></div></div>
+    <div class="estadisticas">
+      <div>⭐ Estrellas: <strong id="estrellas">0</strong></div>
+      <div>🏆 Niveles: <strong id="completados">0</strong>/9</div>
+      <div>🪙 Monedas: <strong id="monedasMenu">0</strong></div>
+    </div>
+    <div class="menu-botones">
+      <button class="boton principal" onclick="mostrarPantalla('mundos')">🎮 JUGAR</button>
+      <button class="boton" onclick="mostrarPantalla('instrucciones')">📖 INSTRUCCIONES</button>
+      <button class="boton" onclick="mostrarPantalla('progreso')">🏆 MI PROGRESO</button>
+    </div>
+  </section>
+
+  <section id="instrucciones" class="pantalla">
+    <div class="etiqueta">GUÍA DEL AVENTURERO</div><h2>¿CÓMO JUGAR?</h2>
+    <p>Programa los movimientos para llevar a tu personaje hasta la bandera.</p>
+    <div class="instruccion">⬆️ <b>Avanzar:</b> mueve una casilla hacia donde mira el personaje.</div>
+    <div class="instruccion">↻ <b>Girar derecha:</b> cambia la dirección hacia la derecha.</div>
+    <div class="instruccion">↺ <b>Girar izquierda:</b> cambia la dirección hacia la izquierda.</div>
+    <div class="instruccion">🔁 <b>Repetir:</b> repite dos veces el último bloque de movimiento o giro.</div>
+    <div class="instruccion">💎 <b>Gemas:</b> recógelas al pasar por su casilla para ganar monedas extra.</div>
+    <div class="instruccion">🏁 <b>Meta:</b> llega a la bandera sin chocar con los muros.</div>
+    <p class="nota">Consejo: piensa el recorrido antes de presionar EJECUTAR. Puedes borrar o reiniciar cuando quieras.</p>
+    <button class="boton" onclick="mostrarPantalla('menu')">← VOLVER</button>
+  </section>
+
+  <section id="mundos" class="pantalla">
+    <div class="etiqueta">ELIGE TU DESTINO</div><h2>MAPA DE AVENTURAS</h2>
+    <p class="nota">Completa los tres niveles de un mundo para abrir el portal al siguiente.</p>
+    <div class="mapa-intro">🧭 <span>¡Tu próxima aventura te espera!</span> 🗺️</div>
+    <div id="tarjetasMundos" class="tarjetas-mundos"></div>
+    <button class="boton" onclick="mostrarPantalla('menu')">← VOLVER</button>
+  </section>
+
+  <section id="niveles" class="pantalla">
+    <div class="etiqueta">PREPARA TU MISIÓN</div>
+    <div id="iconoMundoNivel" class="icono-mundo-grande">🌳</div>
+    <h2 id="tituloMundo">EL BOSQUE DIGITAL</h2>
+    <p id="descripcionMundo" class="nota"></p>
+    <div class="ruta-niveles"><span>🚩 INICIO</span><span>🗝️ CAMINO DE RETOS</span><span>🏰 PORTAL</span></div>
+    <div id="listaNiveles" class="lista-niveles"></div>
+    <button class="boton" onclick="mostrarPantalla('mundos')">← VOLVER A LOS MUNDOS</button>
+  </section>
+
+  <section id="juego" class="pantalla">
+    <div class="barra-juego">
+      <button class="boton pequeno" onclick="salirDelNivel()">← SALIR</button>
+      <strong id="nombreNivel">NIVEL 1</strong>
+      <span>⭐ <span id="puntosJuego">0</span> · 🪙 <span id="monedasJuego">0</span></span>
+    </div>
+    <div class="zona-titulo-juego"><div id="iconoJuego" class="icono-juego">🌳</div><p id="objetivo">Llega hasta la bandera.</p></div>
+    <div class="misiones-panel">
+      <div><span class="mision-icono">🎯</span><div><b>MISIÓN PRINCIPAL</b><small id="textoMision">Llega a la bandera.</small></div></div>
+      <div class="coleccion-progreso"><span>💎 GEMAS</span><b id="gemasContador">0/2</b></div>
+    </div>
+    <div class="dato-nivel"><span id="conceptoNivel">Concepto: secuencias</span><span id="contadorPasos">Bloques: 0</span></div>
+    <div id="escenarioJuego" class="escenario-juego" aria-hidden="true"></div>
+    <div id="tablero" aria-label="Tablero del videojuego"></div>
+    <div class="leyenda-tablero"><span>🧑‍🚀 Tú</span><span>💎 Gema</span><span>🏁 Meta</span><span>🧱 Obstáculo</span></div>
+    <h3>BLOQUES DE PROGRAMACIÓN</h3>
+    <p class="nota">Selecciona los movimientos que utilizará tu personaje.</p>
+    <div class="bloques">
+      <button onclick="agregarComando('avanzar')">⬆ AVANZAR</button>
+      <button onclick="agregarComando('derecha')">↻ DERECHA</button>
+      <button onclick="agregarComando('izquierda')">↺ IZQUIERDA</button>
+      <button onclick="agregarComando('repetir')">🔁 REPETIR</button>
+    </div>
+    <h3>TU PROGRAMA</h3><div id="secuencia" aria-live="polite">Agrega tus instrucciones aquí.</div>
+    <div class="acciones">
+      <button class="boton principal" onclick="ejecutar()">▶ EJECUTAR</button>
+      <button class="boton" onclick="reiniciar()">↻ REINICIAR</button>
+      <button class="boton" onclick="borrarSecuencia()">🗑 BORRAR</button>
+    </div>
+    <div class="herramientas-extra"><button class="boton pequeno" id="sonidoBtn" onclick="alternarSonido()">🔊 SONIDO: SÍ</button><span>💡 ¡Explora y recoge las gemas!</span></div>
+    <p id="mensaje" aria-live="polite">¡Prepara tu secuencia!</p>
+  </section>
+
+  <section id="resultados" class="pantalla">
+    <div class="robot-grande">🏆</div><div class="etiqueta">MISIÓN SUPERADA</div>
+    <h2>¡NIVEL COMPLETADO!</h2><p id="felicitacion">¡Excelente trabajo, programador!</p>
+    <div class="cofre-recompensa" id="cofreRecompensa">🎁</div>
+    <div id="recompensa">⭐ +3 ESTRELLAS</div><p id="detalleRecompensa" class="nota"></p>
+    <div id="recompensaExtra" class="recompensa-extra"></div>
+    <button class="boton principal" onclick="siguienteNivel()">CONTINUAR ➜</button>
+    <button class="boton" onclick="mostrarNiveles()">VER NIVELES</button>
+  </section>
+
+  <section id="progreso" class="pantalla">
+    <div class="etiqueta">TUS LOGROS</div><h2>MI PROGRESO</h2>
+    <div class="estadisticas vertical">
+      <div>⭐ Estrellas: <strong id="estrellasProgreso">0</strong></div>
+      <div>🏆 Niveles completados: <strong id="nivelesProgreso">0</strong>/9</div>
+      <div>🌎 Mundos desbloqueados: <strong id="mundosProgreso">1</strong>/3</div>
+      <div>🪙 Monedas: <strong id="monedasProgreso">0</strong></div>
+    </div>
+    <div id="resumenProgreso" class="resumen-progreso"></div>
+    <button class="boton" onclick="mostrarPantalla('menu')">← VOLVER</button>
+  </section>
+</main>
+<footer>PIXELCODE © 2026 | APRENDER JUGANDO</footer>
+<script src="script.js"></script>
+</body>
+</html>
